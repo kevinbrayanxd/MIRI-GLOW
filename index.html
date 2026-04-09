@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miri Glow App | Brilla con Estilo</title>
+  <!-- Fuente elegante de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome para el ícono de WhatsApp (opcional pero bonito) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f9f1f0 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #3a2d2c;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Efecto de brillo de fondo (Glow) */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 215, 215, 0.3) 0%, transparent 50%);
+      top: -25%;
+      left: -25%;
+      z-index: 0;
+      animation: floatGlow 12s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+      100% { transform: translate(-5%, -5%) scale(1.1); opacity: 0.8; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Animación de entrada del contenido */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.5s; }
+    .delay-3 { animation-delay: 0.8s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Estilo de la marca */
+    .brand {
+      margin-bottom: 1.5rem;
+    }
+
+    .brand h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 4.5rem;
+      letter-spacing: 6px;
+      color: #4a3533;
+      text-shadow: 0 4px 12px rgba(210, 150, 150, 0.2);
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 20%;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4a5a5, transparent);
+    }
+
+    .brand .glow-text {
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: #7f5a58;
+      margin-top: 1.2rem;
+    }
+
+    /* Descripción */
+    .description {
+      max-width: 550px;
+      margin: 2.5rem auto 2rem;
+    }
+
+    .description p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      font-weight: 300;
+      color: #5a4240;
+    }
+
+    .description .highlight {
+      font-weight: 500;
+      color: #b17b7b;
+    }
+
+    /* Feature cards (mini decoraciones) */
+    .feature-icons {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      margin: 1.5rem 0 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-item i {
+      font-size: 2rem;
+      color: #b98989;
+      background: rgba(255, 240, 240, 0.7);
+      padding: 12px;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 15px rgba(170, 120, 120, 0.1);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .feature-item span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #6a4a48;
+    }
+
+    /* BOTÓN ESTRELLA */
+    .catalog-btn {
+      background: transparent;
+      border: 1.5px solid #bf8f8f;
+      color: #4a2f2e;
+      padding: 1.1rem 3.5rem;
+      font-size: 1.3rem;
+      font-weight: 400;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      background: rgba(255, 250, 250, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+      position: relative;
+      overflow: hidden;
+      margin: 1rem 0 2rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .catalog-btn i {
+      font-size: 1.4rem;
+      color: #25D366;
+      transition: transform 0.3s;
+    }
+
+    .catalog-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 230, 230, 0.4), transparent);
+      transition: left 0.6s;
+    }
+
+    .catalog-btn:hover {
+      background: rgba(215, 170, 170, 0.2);
+      border-color: #a56e6e;
+      box-shadow: 0 12px 28px rgba(180, 120, 120, 0.25);
+      transform: scale(1.02);
+      letter-spacing: 6px;
+      padding: 1.1rem 4rem;
+    }
+
+    .catalog-btn:hover::before {
+      left: 100%;
+    }
+
+    .catalog-btn:hover i {
+      transform: translateX(4px) scale(1.1);
+    }
+
+    /* Mensaje sutil */
+    .click-hint {
+      font-size: 0.85rem;
+      color: #8b6b69;
+      font-style: italic;
+      margin-top: -0.5rem;
+      opacity: 0.8;
+      animation: pulseHint 2.5s infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* Imagen decorativa (onda minimalista) */
+    .wave-divider {
+      width: 100%;
+      margin: 2rem 0 0.5rem;
+    }
+
+    .wave-divider svg {
+      display: block;
+      width: 100%;
+      height: 30px;
+      fill: #e6cfcf;
+      opacity: 0.6;
+    }
+
+    /* Footer pequeño */
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #ac8987;
+      letter-spacing: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .brand h1 {
+        font-size: 3rem;
+        letter-spacing: 3px;
+      }
+      .brand .glow-text {
+        letter-spacing: 5px;
+        font-size: 0.8rem;
+      }
+      .description p {
+        font-size: 1rem;
+      }
+      .catalog-btn {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Bloque principal con animaciones -->
+    <div class="brand fade-up">
+      <h1>MIRI GLOW</h1>
+      <div class="glow-text">APP</div>
+    </div>
+
+    <div class="description fade-up delay-1">
+      <p>
+        Descubre la colección que <span class="highlight">ilumina tu esencia</span>.<br>
+        Piezas seleccionadas para mujeres que buscan brillar con estilo propio.
+      </p>
+    </div>
+
+    <!-- Iconos decorativos (para darle vida) -->
+    <div class="feature-icons fade-up delay-2">
+      <div class="feature-item">
+        <i class="far fa-gem"></i>
+        <span>Exclusivo</span>
+      </div>
+      <div class="feature-item">
+        <i class="far fa-heart"></i>
+        <span>Especial</span>
+      </div>
+      <div class="feature-item">
+        <i class="far fa-star"></i>
+        <span>Glow</span>
+      </div>
+    </div>
+
+    <!-- BOTÓN MÁGICO QUE ENVÍA A WHATSAPP -->
+    <a href="https://wa.me/51922672898?text=Hola%20Miri%20Glow%20App%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20encantar%C3%ADa%20ver%20el%20cat%C3%A1logo.%20%C2%A1Gracias!" 
+       target="_blank" 
+       class="catalog-btn fade-up delay-3">
+      <i class="fab fa-whatsapp"></i> Ver Catálogo <i class="fas fa-arrow-right" style="font-size: 1rem; margin-left: 5px;"></i>
+    </a>
+    
+    <div class="click-hint fade-up delay-3">
+      ✦ toca y recibe atención inmediata ✦
+    </div>
+
+    <!-- Detalle visual tipo onda (glow wave) -->
+    <div class="wave-divider">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25"></path>
+        <path d="M0,0V15.81C13,21.11,27.64,20.19,41.19,17,69.29,11,99.41,1.77,130,1.77c32.73,0,64.42,10.5,97.1,17.59,29.9,6.5,60.18,10.46,90.1,5.88,58.86-9,118-39.69,177.68-39.69,40.58,0,80.86,12.17,120.54,25.59C693.88,41.87,757.41,73,823.59,73c43.3,0,86.29-20.42,129.84-30.77C1023.15,25.68,1096.59,0,1169.73,0H1200V0H0Z"></path>
+      </svg>
+    </div>
+
+    <div class="footer-note">
+      Miri Glow App · Brilla a tu manera
+    </div>
+  </div>
+
+  <!-- Nota: el número de WhatsApp está integrado en el enlace, no se menciona que es revendedora, solo la marca -->
+  <script>
+    // Pequeño script para asegurar que el enlace funcione perfecto.
+    // No es necesario pero le da un toque de interacción.
+    document.addEventListener('DOMContentLoaded', function() {
+      const btn = document.querySelector('.catalog-btn');
+      if(btn) {
+        btn.addEventListener('click', function(e) {
+          // El enlace ya hace su trabajo, solo una pequeña vibración opcional
+          console.log('✨ Redirigiendo a WhatsApp de Miri Glow...');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
